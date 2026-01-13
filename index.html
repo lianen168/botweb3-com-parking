@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>botweb3.com | AI + Web3 Convergence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ai-blue: #2196F3;
+            --blockchain-purple: #7B1FA2;
+            --neural-green: #4CAF50;
+            --crypto-gold: #FFC107;
+            --protocol-red: #F44336;
+            --dark-bg: #0D1117;
+            --card-bg: #161B22;
+            --border-color: #30363D;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: 
+                linear-gradient(135deg, var(--dark-bg) 0%, #131820 100%),
+                radial-gradient(circle at 20% 30%, rgba(33, 150, 243, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(123, 31, 162, 0.08) 0%, transparent 40%);
+            color: #E6EDF3;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* 区块链节点网络效果 */
+        .blockchain-network {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .network-node {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--neural-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neural-green);
+        }
+        
+        .network-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--ai-blue), transparent);
+            transform-origin: left center;
+            opacity: 0.1;
+        }
+        
+        /* 动画效果 */
+        @keyframes nodePulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+        
+        @keyframes dataFlow {
+            0% { stroke-dashoffset: 1000; }
+            100% { stroke-dashoffset: 0; }
+        }
+        
+        @keyframes convergenceGlow {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 10px var(--ai-blue),
+                    0 0 20px rgba(33, 150, 243, 0.5);
+            }
+            50% { 
+                text-shadow: 
+                    0 0 15px var(--blockchain-purple),
+                    0 0 30px rgba(123, 31, 162, 0.6);
+            }
+        }
+        
+        @keyframes blockchainScan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+        
+        @keyframes aiProcessing {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 200%; }
+        }
+
+        header {
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .convergence-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ai-blue), var(--blockchain-purple), var(--neural-green), var(--protocol-red));
+            background-size: 300% 100%;
+            animation: aiProcessing 3s linear infinite;
+        }
+        
+        .domain-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .domain-main {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--ai-blue), var(--blockchain-purple));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: convergenceGlow 3s ease-in-out infinite;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -1px;
+            position: relative;
+        }
+        
+        .domain-badge {
+            position: absolute;
+            top: -20px;
+            right: -30px;
+            background: linear-gradient(45deg, var(--protocol-red), var(--crypto-gold));
+            color: var(--dark-bg);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            transform: rotate(15deg);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .domain-tagline {
+            font-size: 1.8rem;
+            color: var(--neural-green);
+            background: rgba(76, 175, 80, 0.1);
+            padding: 0.8rem 2.5rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 1.5rem 0;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .domain-tagline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.2), transparent);
+            animation: blockchainScan 3s linear infinite;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #8B949E;
+            max-width: 900px;
+            margin: 1rem auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .fusion-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .fusion-stat {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.2rem 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            min-width: 180px;
+        }
+        
+        .fusion-stat:hover {
+            transform: translateY(-5px);
+            border-color: var(--ai-blue);
+            box-shadow: 0 10px 20px rgba(33, 150, 243, 0.2);
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .ai-icon { color: var(--ai-blue); }
+        .blockchain-icon { color: var(--blockchain-purple); }
+        .protocol-icon { color: var(--protocol-red); }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #E6EDF3;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #8B949E;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .tech-box, .future-box, .acquisition-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+        
+        .acquisition-box {
+            grid-column: 1 / -1;
+            background: rgba(22, 27, 34, 0.95);
+            border: 2px solid var(--neural-green);
+        }
+        
+        .tech-box:hover, .future-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--ai-blue);
+            box-shadow: 0 12px 40px rgba(33, 150, 243, 0.15);
+        }
+        
+        .tech-box::before, .future-box::before, .acquisition-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ai-blue), var(--blockchain-purple));
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            color: var(--ai-blue);
+            margin-bottom: 1.5rem;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h3 {
+            font-size: 1.6rem;
+            color: var(--blockchain-purple);
+            margin: 2rem 0 1rem;
+            font-family: 'Inter', sans-serif;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .protocol-section {
+            background: rgba(244, 67, 54, 0.05);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--protocol-red);
+            position: relative;
+        }
+        
+        .protocol-section::before {
+            content: 'HTTP/402';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--protocol-red);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .tech-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        
+        .tech-list li {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: rgba(33, 150, 243, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--ai-blue);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+        
+        .tech-list li:hover {
+            background: rgba(33, 150, 243, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .tech-list i {
+            color: var(--ai-blue);
+            font-size: 1.2rem;
+        }
+        
+        /* 未来应用网格 */
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .application-card {
+            background: linear-gradient(145deg, rgba(28, 33, 40, 0.9), rgba(38, 43, 50, 0.9));
+            border-radius: 12px;
+            padding: 1.8rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .application-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neural-green);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.2);
+        }
+        
+        .application-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ai-blue), var(--neural-green));
+        }
+        
+        .app-icon {
+            font-size: 2.2rem;
+            color: var(--ai-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .app-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #E6EDF3;
+            margin-bottom: 0.8rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .app-desc {
+            font-size: 0.95rem;
+            color: #8B949E;
+            line-height: 1.5;
+        }
+        
+        /* 价格区域 */
+        .value-proposition {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .price-display {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #E6EDF3;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            position: relative;
+        }
+        
+        .price-display::before {
+            content: 'FUTURE VALUE';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            color: var(--neural-green);
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .price-amount {
+            background: linear-gradient(90deg, var(--crypto-gold), var(--neural-green));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 193, 7, 0.2);
+        }
+        
+        .payment-plan {
+            font-size: 1.6rem;
+            color: var(--neural-green);
+            margin: 1.5rem 0;
+            font-weight: 600;
+        }
+        
+        .payment-breakdown {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .payment-phase {
+            background: rgba(76, 175, 80, 0.05);
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            min-width: 200px;
+            border: 2px solid rgba(76, 175, 80, 0.2);
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .payment-phase:hover {
+            transform: translateY(-5px);
+            border-color: var(--neural-green);
+            background: rgba(76, 175, 80, 0.1);
+        }
+        
+        .phase-number {
+            font-size: 1.1rem;
+            color: #8B949E;
+            margin-bottom: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .phase-amount {
+            font-size: 1.8rem;
+            color: var(--neural-green);
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* 协议融合展示 */
+        .protocol-fusion {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+        
+        .fusion-item {
+            padding: 2rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        
+        .fusion-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .fusion-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Spaceship交易框 */
+        .spaceship-box {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.05), rgba(123, 31, 162, 0.05));
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .spaceship-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .spaceship-header i {
+            color: var(--ai-blue);
+            font-size: 2rem;
+        }
+        
+        .spaceship-title {
+            font-size: 1.8rem;
+            color: #E6EDF3;
+            font-weight: 700;
+        }
+        
+        .spaceship-link {
+            display: block;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--ai-blue);
+            font-family: 'JetBrains Mono', monospace;
+            word-break: break-all;
+            transition: all 0.3s;
+        }
+        
+        .spaceship-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .spaceship-link a {
+            color: var(--ai-blue);
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        
+        .spaceship-link a:hover {
+            text-decoration: underline;
+            color: var(--neural-green);
+        }
+        
+        .contact-info {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--protocol-red);
+        }
+        
+        .contact-info a {
+            color: var(--ai-blue);
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+            color: var(--neural-green);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1.3rem 3rem;
+            background: linear-gradient(90deg, var(--ai-blue), var(--blockchain-purple));
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 8px;
+            margin: 1rem 0.5rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(33, 150, 243, 0.3);
+            background: linear-gradient(90deg, var(--blockchain-purple), var(--ai-blue));
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #8B949E;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+        
+        .badge i {
+            color: var(--neural-green);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            color: #6E7681;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+            background: rgba(13, 17, 23, 0.8);
+        }
+        
+        .footer-links a {
+            color: var(--ai-blue);
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .footer-links a:hover {
+            color: var(--neural-green);
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 1100px) {
+            main { grid-template-columns: 1fr; }
+            .application-grid { grid-template-columns: repeat(2, 1fr); }
+            .protocol-fusion { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 768px) {
+            .domain-main { font-size: 3.8rem; }
+            .domain-badge { font-size: 1rem; padding: 0.4rem 1.2rem; right: -20px; top: -15px; }
+            .domain-tagline { font-size: 1.4rem; padding: 0.6rem 1.8rem; }
+            .tagline { font-size: 1.2rem; }
+            .fusion-stats { flex-direction: column; align-items: center; }
+            .application-grid { grid-template-columns: 1fr; }
+            .price-display { font-size: 3.5rem; }
+            .payment-breakdown { flex-direction: column; align-items: center; }
+            .button-group { flex-direction: column; align-items: center; }
+            .cta-button { width: 100%; max-width: 300px; margin: 0.5rem 0; }
+        }
+        
+        @media (max-width: 480px) {
+            .domain-main { font-size: 3rem; }
+            .tech-box, .future-box, .acquisition-box { padding: 1.8rem; }
+            h2 { font-size: 1.8rem; }
+            .price-display { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 区块链网络效果 -->
+    <div class="blockchain-network" id="blockchainNetwork"></div>
+    
+    <header>
+        <div class="convergence-line"></div>
+        
+        <div class="domain-container">
+            <h1 class="domain-main">botweb3.com</h1>
+            <div class="domain-badge">7 CHARS</div>
+        </div>
+        
+        <div class="domain-tagline">AI + BLOCKCHAIN CONVERGENCE</div>
+        <p class="tagline">The definitive domain for autonomous AI agents operating on decentralized Web3 infrastructure.</p>
+        
+        <div class="fusion-stats">
+            <div class="fusion-stat">
+                <div class="stat-icon ai-icon"><i class="fas fa-robot"></i></div>
+                <div class="stat-number">BOT</div>
+                <div class="stat-label">Autonomous AI Agents</div>
+            </div>
+            <div class="fusion-stat">
+                <div class="stat-icon blockchain-icon"><i class="fas fa-link"></i></div>
+                <div class="stat-number">WEB3</div>
+                <div class="stat-label">Decentralized Future</div>
+            </div>
+            <div class="fusion-stat">
+                <div class="stat-icon protocol-icon"><i class="fas fa-exchange-alt"></i></div>
+                <div class="stat-number">HTTP/402</div>
+                <div class="stat-label">Payment Protocol</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="tech-box">
+            <h2><i class="fas fa-brain"></i> THE TECHNICAL CONVERGENCE</h2>
+            
+            <div class="protocol-section">
+                <p><strong>HTTP/402 Payment Protocol</strong> enables AI agents to autonomously transact on Web3 networks. This creates a new paradigm where:</p>
+                
+                <ul class="tech-list">
+                    <li><i class="fas fa-bolt"></i> <strong>Autonomous Payments</strong> - AI agents can pay for services without human intervention</li>
+                    <li><i class="fas fa-shield-alt"></i> <strong>Trustless Transactions</strong> - Smart contracts ensure secure machine-to-machine commerce</li>
+                    <li><i class="fas fa-cogs"></i> <strong>Automated Economics</strong> - AI-driven marketplaces and resource allocation</li>
+                </ul>
+            </div>
+            
+            <h3><i class="fas fa-cubes"></i> WHY THIS DOMAIN MATTERS</h3>
+            <p>botweb3.com captures the essence of three transformative technologies converging:</p>
+            
+            <div class="protocol-fusion">
+                <div class="fusion-item">
+                    <div class="fusion-icon" style="color: var(--ai-blue);"><i class="fas fa-robot"></i></div>
+                    <div class="app-title">Artificial Intelligence</div>
+                    <div class="app-desc">Autonomous agents, machine learning, and intelligent automation</div>
+                </div>
+                
+                <div class="fusion-item">
+                    <div class="fusion-icon" style="color: var(--blockchain-purple);"><i class="fas fa-link"></i></div>
+                    <div class="app-title">Blockchain</div>
+                    <div class="app-desc">Decentralized networks, smart contracts, and Web3 infrastructure</div>
+                </div>
+                
+                <div class="fusion-item">
+                    <div class="fusion-icon" style="color: var(--protocol-red);"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="app-title">402 Protocol</div>
+                    <div class="app-desc">Machine-to-machine payments and autonomous commerce</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="future-box">
+            <h2><i class="fas fa-crystal-ball"></i> FUTURE APPLICATIONS</h2>
+            <p>botweb3.com is positioned for the following revolutionary use cases:</p>
+            
+            <div class="application-grid">
+                <div class="application-card">
+                    <div class="app-icon"><i class="fas fa-server"></i></div>
+                    <div class="app-title">Autonomous DAOs</div>
+                    <div class="app-desc">AI-powered decentralized autonomous organizations</div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="app-title">AI Trading Bots</div>
+                    <div class="app-desc">Machine learning algorithms trading on DEXs</div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon"><i class="fas fa-network-wired"></i></div>
+                    <div class="app-title">DeFi Automation</div>
+                    <div class="app-desc">Automated yield farming and liquidity management</div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="app-title">Smart Contracts</div>
+                    <div class="app-desc">AI-optimized contract execution and management</div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon"><i class="fas fa-database"></i></div>
+                    <div class="app-title">Data Oracles</div>
+                    <div class="app-desc">AI-powered data feeds for blockchain networks</div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon"><i class="fas fa-user-shield"></i></div>
+                    <div class="app-title">Security Bots</div>
+                    <div class="app-desc">AI-driven smart contract auditing and security</div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon"><i class="fas fa-tasks"></i></div>
+                    <div class="app-title">Workflow Automation</div>
+                    <div class="app-desc">End-to-end automated business processes on-chain</div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon"><i class="fas fa-balance-scale"></i></div>
+                    <div class="app-title">Governance Bots</div>
+                    <div class="app-desc">AI-assisted DAO governance and voting systems</div>
+                </div>
+            </div>
+            
+            <h3><i class="fas fa-rocket"></i> MARKET TIMING</h3>
+            <p>The convergence of AI and blockchain is projected to be a $50B+ market by 2030. botweb3.com positions you at the forefront of this technological revolution.</p>
+        </section>
+
+        <section class="acquisition-box">
+            <h2><i class="fas fa-gem"></i> STRATEGIC ACQUISITION</h2>
+            
+            <div class="value-proposition">
+                <div class="price-display">$<span class="price-amount">6,900</span></div>
+                <div class="payment-plan">Flexible Payment: 3 Payments of $2,300</div>
+                
+                <div class="payment-breakdown">
+                    <div class="payment-phase">
+                        <div class="phase-number">PHASE 1</div>
+                        <div class="phase-amount">$2,300</div>
+                        <div style="font-size: 0.9rem; color: #8B949E; margin-top: 0.5rem;">Immediate Access</div>
+                    </div>
+                    <div class="payment-phase">
+                        <div class="phase-number">PHASE 2</div>
+                        <div class="phase-amount">$2,300</div>
+                        <div style="font-size: 0.9rem; color: #8B949E; margin-top: 0.5rem;">30 Days Later</div>
+                    </div>
+                    <div class="payment-phase">
+                        <div class="phase-number">PHASE 3</div>
+                        <div class="phase-amount">$2,300</div>
+                        <div style="font-size: 0.9rem; color: #8B949E; margin-top: 0.5rem;">Full Ownership</div>
+                    </div>
+                </div>
+                
+                <p><em>No down payment required • Domain access begins immediately • Full ownership upon completion</em></p>
+            </div>
+
+            <!-- Spaceship交易框 -->
+            <div class="spaceship-box">
+                <div class="spaceship-header">
+                    <i class="fas fa-rocket"></i>
+                    <div class="spaceship-title">Secure Acquisition via Spaceship.com</div>
+                </div>
+                
+                <p>Guaranteed acquisition through the industry's most trusted domain platform. Secure escrow, instant transfer, and expert support.</p>
+                
+                <div class="spaceship-link">
+                    <strong>Direct Purchase Link:</strong><br>
+                    <a href="https://www.spaceship.com/domains/botweb3.com" target="_blank">https://www.spaceship.com/domains/botweb3.com</a>
+                </div>
+                
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> <strong>Technical inquiries:</strong> Contact for questions or partnership offers: <a href="mailto:joshua369x@gmail.com">joshua369x@gmail.com</a></p>
+                </div>
+                
+                <div class="button-group">
+                    <a href="https://www.spaceship.com/domains/botweb3.com" class="cta-button" target="_blank">
+                        <i class="fas fa-rocket"></i> SECURE THIS CONVERGENCE
+                    </a>
+                    
+                    <a href="mailto:joshua369x@gmail.com" class="cta-button">
+                        <i class="fas fa-handshake"></i> TECHNICAL PARTNERSHIP
+                    </a>
+                </div>
+                
+                <div class="trust-badges">
+                    <div class="badge"><i class="fas fa-award"></i> Strategic Asset</div>
+                    <div class="badge"><i class="fas fa-bolt"></i> Future-Proof</div>
+                    <div class="badge"><i class="fas fa-lock"></i> Secure Transaction</div>
+                    <div class="badge"><i class="fas fa-chart-line"></i> High Growth Potential</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 botweb3.com | The definitive domain for AI + Blockchain convergence.</p>
+        <p class="footer-links">
+            <a href="#privacy">Privacy</a> |
+            <a href="#terms">Terms</a> |
+            <a href="mailto:joshua369x@gmail.com">Contact Owner</a>
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.8rem; color: #6E7681;">
+            BOT + WEB3 + 402 Protocol = The Future of Autonomous Commerce
+        </p>
+    </footer>
+
+    <script>
+        // 生成区块链网络效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const networkContainer = document.getElementById('blockchainNetwork');
+            const nodeCount = 25;
+            const nodes = [];
+            
+            // 创建节点
+            for (let i = 0; i < nodeCount; i++) {
+                const node = document.createElement('div');
+                node.className = 'network-node';
+                
+                const left = Math.random() * 95 + 2.5;
+                const top = Math.random() * 95 + 2.5;
+                const delay = Math.random() * 3;
+                const duration = 2 + Math.random() * 2;
+                
+                node.style.cssText = `
+                    left: ${left}%;
+                    top: ${top}%;
+                    animation: nodePulse ${duration}s ease-in-out infinite;
+                    animation-delay: ${delay}s;
+                `;
+                
+                networkContainer.appendChild(node);
+                nodes.push({element: node, x: left, y: top});
+            }
+            
+            // 创建连接线（每个节点连接2-3个其他节点）
+            nodes.forEach((node, index) => {
+                const connections = Math.floor(Math.random() * 2) + 2;
+                const connectedIndices = new Set();
+                
+                for (let i = 0; i < connections; i++) {
+                    let targetIndex;
+                    do {
+                        targetIndex = Math.floor(Math.random() * nodeCount);
+                    } while (targetIndex === index || connectedIndices.has(targetIndex));
+                    
+                    connectedIndices.add(targetIndex);
+                    
+                    const targetNode = nodes[targetIndex];
+                    const line = document.createElement('div');
+                    line.className = 'network-line';
+                    
+                    // 计算线的长度和角度
+                    const dx = targetNode.x - node.x;
+                    const dy = targetNode.y - node.y;
+                    const length = Math.sqrt(dx * dx + dy * dy) * 0.8; // 80% of actual distance
+                    const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+                    
+                    line.style.cssText = `
+                        left: ${node.x}%;
+                        top: ${node.y}%;
+                        width: ${length}%;
+                        transform: rotate(${angle}deg);
+                        opacity: ${0.05 + Math.random() * 0.1};
+                    `;
+                    
+                    networkContainer.appendChild(line);
+                }
+            });
+            
+            // 添加扫描线效果
+            const scanLine = document.createElement('div');
+            scanLine.style.cssText = `
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: linear-gradient(90deg, transparent, var(--neural-green), transparent);
+                animation: blockchainScan 8s linear infinite;
+                opacity: 0.3;
+                z-index: -1;
+            `;
+            networkContainer.appendChild(scanLine);
+        });
+    </script>
+</body>
+</html>
